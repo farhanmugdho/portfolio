@@ -223,4 +223,4 @@ html.ld{overflow:hidden}
 .about-grid{grid-template-columns:1fr;gap:24px}.plist button{font-size:26px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.plist button{transition:none}}
 html.rv .eyebrow,html.rv h1,html.rv h2,html.rv .about-wrap>div>p,html.rv .skills-row,html.rv .me,html.rv .skc,html.rv .pr,html.rv .plist button,html.rv .pcard,html.rv .xp,html.rv .cert,html.rv .gal figure,html.rv .gal-empty,html.rv .fact,html.rv .fwrap>div{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
-html.rv .rv-in{opacity:1;transform:none}
+html.rv .rv-in{opacity:1!important;transform:none!important}
