@@ -13,11 +13,16 @@
 (function(){
   var root=document.documentElement;
   if(!root.classList||!root.classList.contains("rv"))return;
-  var items=[].slice.call(document.querySelectorAll("main > section:not(.hero), footer"));
-  function show(el){el.classList.add("in")}
+  var sel=[".eyebrow","h1","h2",".about-wrap>div>p",".skills-row",".me",".skc",".pr",".plist button",".pcard",".xp",".cert",".gal figure",".gal-empty",".fact",".fwrap>div"].join(",");
+  var items=[].slice.call(document.querySelectorAll(sel));
+  items.forEach(function(el){
+    var sibs=el.parentElement?[].slice.call(el.parentElement.children).filter(function(x){return x.matches(sel)}):[];
+    el.style.transitionDelay=Math.min(Math.max(0,sibs.indexOf(el)),8)*70+"ms";
+  });
+  function show(el){el.classList.add("rv-in")}
   if(!("IntersectionObserver" in window)){items.forEach(show);return}
   var io=new IntersectionObserver(function(entries){
     entries.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target)}})
-  },{threshold:.12,rootMargin:"0px 0px -8% 0px"});
+  },{threshold:.1,rootMargin:"0px 0px -6% 0px"});
   items.forEach(function(el){io.observe(el)});
 })();
