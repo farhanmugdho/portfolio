@@ -10,3 +10,14 @@
     document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!lb.hidden)close_()});
   }
 })();
+(function(){
+  var root=document.documentElement;
+  if(!root.classList||!root.classList.contains("rv"))return;
+  var items=[].slice.call(document.querySelectorAll("main > section:not(.hero), footer"));
+  function show(el){el.classList.add("in")}
+  if(!("IntersectionObserver" in window)){items.forEach(show);return}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target)}})
+  },{threshold:.12,rootMargin:"0px 0px -8% 0px"});
+  items.forEach(function(el){io.observe(el)});
+})();

@@ -222,3 +222,6 @@ html.ld{overflow:hidden}
 .sk span{color:var(--muted);font-size:15px}
 .about-grid{grid-template-columns:1fr;gap:24px}.plist button{font-size:26px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.plist button{transition:none}}
+html.rv main>section:not(.hero),html.rv footer{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s ease}
+html.rv main>section.in,html.rv footer.in,html.rv body.gv .vw.show{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html.rv main>section:not(.hero),html.rv footer{opacity:1;transform:none;transition:none}}
