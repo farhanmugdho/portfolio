@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 <script>(function(){var m=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;if(!m)document.documentElement.className+=" rv"})();</script>
 </head>
 <body>
@@ -288,10 +288,13 @@ function run(i){
   })();
 }
 function start(){if(started)return;started=true;run(0)}
-start();
+if(document.documentElement.classList.contains("ld")){
+  document.addEventListener("portfolio:loaded",start,{once:true});
+  setTimeout(start,6000);
+}else start();
 })();
 </script>
 
-<script src="site.js?v=12"></script>
+<script src="site.js?v=13"></script>
 </body>
 </html>
