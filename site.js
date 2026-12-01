@@ -13,7 +13,7 @@
 (function(){
   var root=document.documentElement;
   if(!root.classList||!root.classList.contains("rv"))return;
-  var sel=[".eyebrow","h1","h2",".about-wrap>div>p",".skills-row",".me",".skc",".pr",".plist button",".pcard",".xp",".cert",".gal figure",".gal-empty",".fact",".fwrap>div"].join(",");
+  var sel=[".eyebrow","h1","h2",".skills-row",".me",".skc",".pr",".plist button",".pcard",".xp",".cert",".gal figure",".gal-empty",".fact",".fwrap>div"].join(",");
   var items=[].slice.call(document.querySelectorAll(sel));
   items.forEach(function(el){
     var sibs=el.parentElement?[].slice.call(el.parentElement.children).filter(function(x){return x.matches(sel)}):[];
